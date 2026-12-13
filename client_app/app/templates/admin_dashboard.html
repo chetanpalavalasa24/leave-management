@@ -1,0 +1,109 @@
+{% extends 'base.html' %}
+
+{% block title %}Approvals | CLV Chetan Leave Management{% endblock %}
+
+{% block content %}
+
+<div class="page-head">
+
+    <div>
+        <span class="eyebrow">ADMINISTRATION</span>
+        <h1>Leave approvals</h1>
+        <p>Review employee requests and record a decision.</p>
+    </div>
+
+</div>
+
+<div class="stats">
+
+    <div class="stat-card">
+        <div class="stat-label">Total requests</div>
+        <strong id="statTotal">—</strong>
+        <small>Across all employees</small>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-label">Pending</div>
+        <strong id="statPending">—</strong>
+        <small id="pendingCount">Waiting for review</small>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-label">Approved</div>
+        <strong id="statApproved">—</strong>
+        <small>Requests approved</small>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-label">Rejected</div>
+        <strong id="statRejected">—</strong>
+        <small>Requests declined</small>
+    </div>
+
+</div>
+
+<div class="section-title">
+    <div>
+        <h2>Requests awaiting a decision</h2>
+        <p>Review the dates and reason before approving or rejecting.</p>
+    </div>
+
+    <a class="text-link" href="{{ url_for('web.requests_page') }}">
+        View all requests →
+    </a>
+</div>
+
+<div class="panel">
+    <div id="approvalList" class="loading" aria-live="polite">
+        Loading leave requests...
+    </div>
+</div>
+
+<dialog id="decisionDialog" class="dialog">
+
+    <form id="decisionForm">
+
+        <div class="dialog-head">
+            <h2 id="decisionTitle">Review request</h2>
+
+            <button
+                type="button"
+                class="icon-btn"
+                data-close-dialog
+                aria-label="Close"
+            >
+                ×
+            </button>
+        </div>
+
+        <input type="hidden" id="decisionId">
+        <input type="hidden" id="decisionStatus">
+
+        <label for="adminComment">Comment (optional)</label>
+        <textarea
+            id="adminComment"
+            maxlength="1000"
+            placeholder="Add a note for the employee"
+        ></textarea>
+
+        <p id="decisionError" class="form-error" role="alert"></p>
+
+        <div class="dialog-actions">
+            <button
+                type="button"
+                class="btn btn-outline"
+                data-close-dialog
+            >
+                Cancel
+            </button>
+
+            <button type="submit" class="btn btn-primary">
+                Save decision
+            </button>
+        </div>
+
+    </form>
+
+</dialog>
+
+{% endblock %}

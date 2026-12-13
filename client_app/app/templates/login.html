@@ -1,0 +1,248 @@
+{% extends 'base.html' %}
+
+{% block title %}Sign In | CLV Chetan Leave Management{% endblock %}
+
+{% block public_content %}
+
+<div class="login-layout">
+
+    <section class="login-art">
+
+        <div class="login-brand">
+            <span class="login-brand-mark">CLV</span>
+            <span class="login-brand-copy">
+                <strong>Chetan</strong>
+                <span>Leave Management</span>
+            </span>
+        </div>
+
+        <div class="login-art-content">
+
+            <span class="eyebrow light">
+                TIME WELL SPENT STARTS HERE
+            </span>
+
+            <h1>
+                Make space<br>
+                <em>for what matters.</em>
+            </h1>
+
+            <p>
+                A thoughtful place to plan time away,
+                manage requests, and keep your team in sync.
+            </p>
+
+            <div class="quote-card">
+
+                <span>
+                    A NOTE ON WORK-LIFE BALANCE
+                </span>
+
+                <div>
+                    “Rest is part of doing great work.”
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="art-footer">
+            <span>CLARITY FOR YOUR TIME AWAY</span>
+            <a
+                href="https://unsplash.com"
+                target="_blank"
+                rel="noreferrer"
+            >
+                Background photo: Unsplash
+            </a>
+        </div>
+
+    </section>
+
+    <section class="login-form-side">
+
+        <div class="login-box">
+
+            <div class="auth-switch" role="tablist" aria-label="Account access">
+                <button
+                    type="button"
+                    id="loginTab"
+                    class="auth-tab {{ 'active' if auth_mode != 'signup' else '' }}"
+                    role="tab"
+                    aria-controls="loginPanel"
+                    aria-selected="{{ 'true' if auth_mode != 'signup' else 'false' }}"
+                >
+                    Sign in
+                </button>
+
+                <button
+                    type="button"
+                    id="signupTab"
+                    class="auth-tab {{ 'active' if auth_mode == 'signup' else '' }}"
+                    role="tab"
+                    aria-controls="signupPanel"
+                    aria-selected="{{ 'true' if auth_mode == 'signup' else 'false' }}"
+                >
+                    Create account
+                </button>
+            </div>
+
+            <section
+                id="loginPanel"
+                role="tabpanel"
+                aria-labelledby="loginTab"
+                {{ 'hidden' if auth_mode == 'signup' else '' }}
+            >
+                <span class="eyebrow">SECURE SIGN IN</span>
+                <h2>Welcome back</h2>
+                <p class="muted">
+                    Sign in to continue to your leave management workspace.
+                </p>
+
+                <form id="loginForm">
+                    <label for="email">Work email</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="you@company.com"
+                        autocomplete="username"
+                        required
+                    >
+
+                    <label for="password">Password</label>
+                    <div class="password-field">
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required
+                        >
+                        <button
+                            type="button"
+                            class="password-toggle"
+                            data-toggle-password="password"
+                            aria-label="Show password"
+                        >
+                            Show
+                        </button>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary full">
+                        Sign In
+                        <span>→</span>
+                    </button>
+
+                    <p id="formError" class="form-error" role="alert"></p>
+                </form>
+                <p class="auth-switch-note">
+                    New to CLV?
+                    <button type="button" class="inline-auth-link" data-auth-mode="signup">
+                        Create your employee account
+                    </button>
+                </p>
+            </section>
+
+            <section
+                id="signupPanel"
+                role="tabpanel"
+                aria-labelledby="signupTab"
+                {{ 'hidden' if auth_mode != 'signup' else '' }}
+            >
+                <span class="eyebrow">YOUR WORKSPACE STARTS HERE</span>
+                <h2>Create your account</h2>
+                <p class="muted">
+                    Join your team and manage time away with clarity.
+                </p>
+
+                <form id="signupForm">
+                    <label for="signupName">Full name</label>
+                    <input
+                        type="text"
+                        id="signupName"
+                        name="full_name"
+                        placeholder="Your full name"
+                        autocomplete="name"
+                        maxlength="100"
+                        required
+                    >
+
+                    <label for="signupEmail">Work email</label>
+                    <input
+                        type="email"
+                        id="signupEmail"
+                        name="email"
+                        placeholder="you@company.com"
+                        autocomplete="email"
+                        maxlength="120"
+                        required
+                    >
+
+                    <div class="form-grid auth-password-grid">
+                        <div>
+                            <label for="signupPassword">Password</label>
+                            <input
+                                type="password"
+                                id="signupPassword"
+                                name="password"
+                                placeholder="At least 8 characters"
+                                autocomplete="new-password"
+                                minlength="8"
+                                maxlength="128"
+                                required
+                            >
+                        </div>
+                        <div>
+                            <label for="signupConfirm">Confirm password</label>
+                            <input
+                                type="password"
+                                id="signupConfirm"
+                                name="confirm_password"
+                                placeholder="Re-enter password"
+                                autocomplete="new-password"
+                                minlength="8"
+                                maxlength="128"
+                                required
+                            >
+                        </div>
+                    </div>
+
+                    <p class="signup-assurance">
+                        <span aria-hidden="true">✦</span>
+                        Your information is protected and only your team can access it.
+                    </p>
+
+                    <button type="submit" class="btn btn-primary full">
+                        Create Employee Account
+                        <span>→</span>
+                    </button>
+
+                    <p id="signupError" class="form-error" role="alert"></p>
+                </form>
+
+                <p class="auth-switch-note">
+                    Already have an account?
+                    <button type="button" class="inline-auth-link" data-auth-mode="login">
+                        Sign in
+                    </button>
+                </p>
+            </section>
+
+            <div class="login-note">
+                <span aria-hidden="true">◆</span>
+                Secure employee and administrator access
+            </div>
+
+        </div>
+
+        <div class="login-foot">
+            © CLV Chetan Leave Management
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}

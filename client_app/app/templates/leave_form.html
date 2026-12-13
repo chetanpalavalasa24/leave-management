@@ -1,0 +1,143 @@
+{% extends 'base.html' %}
+
+{% block title %}Apply for Leave | CLV Chetan Leave Management{% endblock %}
+
+{% block content %}
+
+<div class="page-head">
+
+    <div>
+        <span class="eyebrow">
+            A MOMENT FOR YOURSELF
+        </span>
+
+        <h1>Apply for Leave</h1>
+
+        <p>
+            Submit your time-off request in a few simple steps.
+        </p>
+    </div>
+
+    <a
+        class="btn btn-outline"
+        href="{{ url_for('web.requests_page') }}"
+    >
+        ← My Requests
+    </a>
+
+</div>
+
+<div class="form-layout">
+
+    <div class="panel form-panel">
+
+        <div class="section-title compact">
+
+            <div>
+                <h2>Request Details</h2>
+
+                <p>
+                    Tell us a little about your time away.
+                </p>
+            </div>
+
+            <span class="step-badge">01 / 01</span>
+
+        </div>
+
+        <form id="applyForm">
+
+            <label for="leaveType">Leave Type</label>
+
+            <select id="leaveType" required>
+                <option value="">Select Leave Type</option>
+                <option value="Sick">Sick Leave</option>
+                <option value="Casual">Casual Leave</option>
+                <option value="Earned">Earned Leave</option>
+                <option value="Unpaid">Unpaid Leave</option>
+            </select>
+
+            <div class="form-grid">
+
+                <div>
+                    <label for="startDate">Start Date</label>
+
+                    <input
+                        type="date"
+                        id="startDate"
+                        required
+                    >
+                </div>
+
+                <div>
+                    <label for="endDate">End Date</label>
+
+                    <input
+                        type="date"
+                        id="endDate"
+                        required
+                    >
+                </div>
+
+            </div>
+
+            <label for="reason">Reason for Leave</label>
+
+            <textarea
+                id="reason"
+                rows="5"
+                maxlength="1000"
+                placeholder="Briefly describe the reason for your leave..."
+                required
+            ></textarea>
+
+            <div class="form-bottom">
+
+                <span id="dayCount">
+                    Choose your dates to see duration
+                </span>
+
+                <button
+                    type="submit"
+                    class="btn btn-primary"
+                >
+                    Submit Request →
+                </button>
+
+            </div>
+
+            <p
+                id="formError"
+                class="form-error"
+                role="alert"
+            ></p>
+
+        </form>
+
+    </div>
+
+    <aside class="tip-card">
+
+        <span class="tip-icon">✧</span>
+
+        <h3>A Quick Heads-Up</h3>
+
+        <p>
+            Your request will start as
+            <strong>Pending</strong>.
+
+            You can edit or cancel it until
+            an administrator makes a decision.
+        </p>
+
+        <div class="tip-line"></div>
+
+        <small>
+            Clear requests make approvals easier for everyone.
+        </small>
+
+    </aside>
+
+</div>
+
+{% endblock %}
